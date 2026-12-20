@@ -4,8 +4,8 @@
 
 自宅のKubernetesクラスタ（Talos Linux）と、その上で動かしているものの置き場。
 
-[![Website](https://img.shields.io/badge/doany.io-000000?style=for-the-badge&logo=astro&logoColor=white)](https://doany.io)
-[![Blog](https://img.shields.io/badge/Blog-FF5D01?style=for-the-badge&logo=rss&logoColor=white)](https://b.doany.io)
+[![Website](https://img.shields.io/badge/doany.io-000000?style=for-the-badge&logo=dotnet&logoColor=white)](https://doany.io)
+[![Blog](https://img.shields.io/badge/Blog-FF5D01?style=for-the-badge&logo=rss&logoColor=white)](https://doany.io/blog/)
 [![Contact](https://img.shields.io/badge/Contact-EA4335?style=for-the-badge)](https://doany.io/contact/)
 
 📍 Japan
@@ -22,7 +22,7 @@ Doaは個人事業の屋号です。事業内容・自社サービス・実績�
 
 - Talos Linux（1ノード）+ Argo CD + Cilium（Gateway API）。秘密はSOPSで暗号化してgitに置き、ノードの設定もgitで持ち、Cloudflare・Entra ID・NetBirdの設定はPulumiで持つ
 - 各リポジトリの`deploy/argocd.yaml`をArgo CDのApplicationSetが見つけてデプロイする
-- 公開リポジトリはGitHub ActionsでビルドしてGHCRへ、非公開のもの（[自社サービス](https://doany.io/#services)のトドロク・worklog・tama）は自宅の[Forgejo](https://forgejo.org/)のActionsでビルドして同じForgejoのレジストリへ
+- 公開リポジトリはGitHub ActionsでビルドしてGHCRへ、非公開のもの（[自社サービス](https://doany.io/#services)のトドロク・tama）は自宅の[Forgejo](https://forgejo.org/)のActionsでビルドして同じForgejoのレジストリへ
 
 ## Repositories
 
@@ -32,7 +32,6 @@ Doaは個人事業の屋号です。事業内容・自社サービス・実績�
 | --- | --- |
 | [**gitops**](https://github.com/danything/gitops) | 自宅のクラスタのマニフェスト。セルフホストのアプリ（Forgejo、Matrix、AdGuard Home、NetBird、Headlamp、Rybbit、Renovate、external-dns、SMTPリレーなど）と、クラスタを組む層（Talosのmachine config、Argo CD、Cilium、cert-manager）。秘密はSOPS、バックアップはVolSync（restic → R2）、Pulumiと建て直しの手順も |
 | [**mado**](https://github.com/danything/mado) | OIDCでログインして、ブラウザからRDPする小さなゲートウェイ。Intel AMTの機械とTalosのノードも並べられる。クラスタが落ちたときの入口にも使っている |
-| [**helm-mosp**](https://github.com/danything/helm-mosp) | 勤怠管理[MosP](https://github.com/es-mind/MosP)のDockerイメージとHelm chart。毎月、最新コミットを自動でビルドしてGHCRに置く |
 | [**genkan**](https://github.com/danything/genkan) | compose.yml 1枚のリバースプロキシ。ローカルの`*.localhost`も本番のドメインも同じ設定で振り分ける |
 | [**wslc-compose**](https://github.com/danything/wslc-compose) | `compose.yaml`をWSLコンテナ（`wslc`）で動かす。docker composeのよく使う範囲を依存クレートなしのRustで。wingetで入る |
 
@@ -46,14 +45,13 @@ Doaは個人事業の屋号です。事業内容・自社サービス・実績�
 | [**denpa-hub**](https://github.com/danything/denpa-hub) | 各家庭のdenpaから使う共通のサーバ。いまはニコニコOAuthの中継 |
 | [**outboard**](https://github.com/danything/outboard) | PCIe x1のチューナーカードをUSB-Cの電源で外に置く基板（試作前・未検証、CERN-OHL-S-2.0） |
 | [**sonae**](https://github.com/danything/sonae) | 地震・津波などの情報を家のサーバーで受けて、ブラウザとWeb Pushで知らせる。SvelteKit + Bun、VOICEVOXで読み上げ、Helm chartと1行のインストーラ付き |
-| [**corp**](https://github.com/danything/corp) | [doany.io](https://doany.io)のソース。Astro + [Blades](https://blades.dev/)の静的なページを、お問い合わせを受ける小さなBunのサーバーが配信する |
-| [**blog**](https://github.com/danything/blog) | [b.doany.io](https://b.doany.io)のソース。[Fuwari](https://github.com/saicaca/fuwari)ベースのAstro製ブログ。検索はPagefind、コメントはyosegaki |
-| [**yosegaki**](https://github.com/danything/yosegaki) | SvelteKit + Bun + SQLiteのコメントサーバ。scriptタグ1つで埋め込めて、管理画面は無い。どのコメント欄からでもサイト全体の新着と自分宛ての返信が見える |
-| [**ashi**](https://github.com/danything/ashi) | AIに、足を。話しかけられなくても自分で問いを選んで調べ、ノートと日記を残して休むAI。頭はClaude API、足（ループ・予算・ガードレール）はSvelteKit + Bun |
+| [**site**](https://github.com/danything/site) | [doany.io](https://doany.io)のソース。ページ・[ブログ](https://doany.io/blog/)・コメント・お問い合わせを、ASP.NET Core + RazorSlicesのNative AOTの1つの実行ファイルで返す。見た目は[Blades](https://blades.dev/) |
+| [**ashi**](https://github.com/danything/ashi) | AIに、足を。話しかけられなくても自分で問いを選んで調べ、ノートと日記を残して休むAI。頭はClaude API、足（ループ・予算・ガードレール）はASP.NET Core + RazorSlicesのNative AOT |
 | [**aizuchi**](https://github.com/danything/aizuchi) | チャットで相槌を打つAIボット。コネクタ（Slack）・LLMプロバイダ（Claude）・道具（GitHub、OpenProjectなど）を差し替えられる.NET Native AOTの器で、Helm chart付き |
-| [**xool**](https://github.com/danything/xool) | [x.doany.io](https://x.doany.io)。𝕏の前日のポストを集計して、通信簿として自動でポストする |
 | [**lgtm**](https://github.com/danything/lgtm) | [l.doany.io](https://l.doany.io)。画像を放り込むとLGTMを敷き詰めたwebpにして、貼り付け用のMarkdownを返す |
 | [**yuzuriha**](https://github.com/danything/yuzuriha) | [y.doany.io](https://y.doany.io)。0円物件を掲載サイトから集めて、衛星写真の地図に載せる |
+| [**koukan**](https://github.com/danything/koukan) | 家のひかり電話のPBX。ホームゲートウェイの内線として登録し、スマホの内線で受けてかける。留守電とFAXは画面（PWA）で見て、届いたら通知する。.NET |
+| [**kamishibai**](https://github.com/danything/kamishibai) | 台本（Markdown）から解説動画の声（VOICEVOX）・字幕・絵を作り、DaVinci ResolveのタイムラインかMP4に書き出す道具。Rust |
 
 ## Tech Stack
 
@@ -71,17 +69,15 @@ Doaは個人事業の屋号です。事業内容・自社サービス・実績�
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Pulumi](https://img.shields.io/badge/Pulumi-8A3391?style=flat-square&logo=pulumi&logoColor=white)
 
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET%20Native%20AOT-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Svelte](https://img.shields.io/badge/Svelte-FF3E00?style=flat-square&logo=svelte&logoColor=white)
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![Oxlint](https://img.shields.io/badge/Oxlint-32F3E9?style=flat-square&logo=oxc&logoColor=black)
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
 ![Caddy](https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white)
 ![Shell](https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 
@@ -91,6 +87,6 @@ Doaは個人事業の屋号です。事業内容・自社サービス・実績�
 
 <div align="center">
 
-**[doany.io](https://doany.io)**・[ブログ](https://b.doany.io)・[お問い合わせ](https://doany.io/contact/)
+**[doany.io](https://doany.io)**・[ブログ](https://doany.io/blog/)・[お問い合わせ](https://doany.io/contact/)
 
 </div>
