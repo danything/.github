@@ -2,7 +2,7 @@
 
 # Doa（ドゥエー）
 
-自宅のKubernetesクラスタ（Talos Linux）と、その上で動かしているものの置き場。
+個人事業Doaのソースの置き場。
 
 [![Website](https://img.shields.io/badge/doany.io-000000?style=for-the-badge&logo=dotnet&logoColor=white)](https://doany.io)
 [![Blog](https://img.shields.io/badge/Blog-FF5D01?style=for-the-badge&logo=rss&logoColor=white)](https://doany.io/blog/)
@@ -16,22 +16,23 @@
 
 ## About
 
-Doaは個人事業の屋号です。事業内容・自社サービス・実績は[doany.io](https://doany.io)にまとめています。ここはそのソースの置き場です。
+Doaは個人事業の屋号です。事業内容・自社サービス・実績は[doany.io](https://doany.io)にまとめています。
 
-構成はArgo CDのGitOpsに寄せていて、マニフェストをpushすればクラスタに反映されます。
+動かしている基盤は[gitops](https://github.com/danything/gitops)（説明は[doany.ioの実績](https://doany.io/#works)）。このorgのリポジトリは次の流れで載ります。
 
-- Talos Linux（1ノード）+ Argo CD + Cilium（Gateway API）。秘密はSOPSで暗号化してgitに置き、ノードの設定もgitで持ち、Cloudflare・Entra ID・NetBirdの設定はPulumiで持つ
 - 各リポジトリの`deploy/argocd.yaml`をArgo CDのApplicationSetが見つけてデプロイする
 - 公開リポジトリはGitHub ActionsでビルドしてGHCRへ、非公開のもの（[自社サービス](https://doany.io/#services)のトドロク・tama）は自宅の[Forgejo](https://forgejo.org/)のActionsでビルドして同じForgejoのレジストリへ
 
 ## Repositories
 
+[doany.ioの実績](https://doany.io/#works)に説明を載せているもの: [gitops](https://github.com/danything/gitops)・[denpa](https://github.com/danything/denpa)・[sonae](https://github.com/danything/sonae)・[mado](https://github.com/danything/mado)・[aizuchi](https://github.com/danything/aizuchi)・[yuzuriha](https://github.com/danything/yuzuriha)・[lgtm](https://github.com/danything/lgtm)
+
+そのほかのリポジトリ:
+
 ### インフラ/ホームラボ
 
 | Repository | 概要 |
 | --- | --- |
-| [**gitops**](https://github.com/danything/gitops) | 自宅のクラスタのマニフェスト。セルフホストのアプリ（Forgejo、Matrix、AdGuard Home、NetBird、Headlamp、Rybbit、Renovate、external-dns、SMTPリレーなど）と、クラスタを組む層（Talosのmachine config、Argo CD、Cilium、cert-manager）。秘密はSOPS、バックアップはVolSync（restic → R2）、Pulumiと建て直しの手順も |
-| [**mado**](https://github.com/danything/mado) | OIDCでログインして、ブラウザからRDPする小さなゲートウェイ。Intel AMTの機械とTalosのノードも並べられる。クラスタが落ちたときの入口にも使っている |
 | [**genkan**](https://github.com/danything/genkan) | compose.yml 1枚のリバースプロキシ。ローカルの`*.localhost`も本番のドメインも同じ設定で振り分ける |
 | [**wslc-compose**](https://github.com/danything/wslc-compose) | `compose.yaml`をWSLコンテナ（`wslc`）で動かす。docker composeのよく使う範囲を依存クレートなしのRustで。wingetで入る |
 
@@ -39,17 +40,12 @@ Doaは個人事業の屋号です。事業内容・自社サービス・実績�
 
 | Repository | 概要 |
 | --- | --- |
-| [**denpa**](https://github.com/danything/denpa) | 自宅用のテレビ録画サーバ。TypeScript + Svelteの本体と、C#のチューナーエージェント（MPL-2.0） |
 | [**denpa-tv**](https://github.com/danything/denpa-tv) | denpaをAndroid TV / Google TVで観るアプリ。Jetpack Compose for TV |
 | [**denpa-font**](https://github.com/danything/denpa-font) | 字幕・データ放送・番組表向けの等幅の丸ゴシック。BIZ UDゴシックの角を丸め、ARIBの記号を描き足したもの（OFL） |
 | [**denpa-hub**](https://github.com/danything/denpa-hub) | 各家庭のdenpaから使う共通のサーバ。いまはニコニコOAuthの中継 |
 | [**outboard**](https://github.com/danything/outboard) | PCIe x1のチューナーカードをUSB-Cの電源で外に置く基板（試作前・未検証、CERN-OHL-S-2.0） |
-| [**sonae**](https://github.com/danything/sonae) | 地震・津波などの情報を家のサーバーで受けて、ブラウザとWeb Pushで知らせる。SvelteKit + Bun、VOICEVOXで読み上げ、Helm chartと1行のインストーラ付き |
 | [**site**](https://github.com/danything/site) | [doany.io](https://doany.io)のソース。ページ・[ブログ](https://doany.io/blog/)・コメント・お問い合わせを、ASP.NET Core + RazorSlicesのNative AOTの1つの実行ファイルで返す。見た目は[Blades](https://blades.dev/) |
 | [**ashi**](https://github.com/danything/ashi) | AIに、足を。話しかけられなくても自分で問いを選んで調べ、ノートと日記を残して休むAI。頭はClaude API、足（ループ・予算・ガードレール）はASP.NET Core + RazorSlicesのNative AOT |
-| [**aizuchi**](https://github.com/danything/aizuchi) | チャットで相槌を打つAIボット。コネクタ（Slack）・LLMプロバイダ（Claude）・道具（GitHub、OpenProjectなど）を差し替えられる.NET Native AOTの器で、Helm chart付き |
-| [**lgtm**](https://github.com/danything/lgtm) | [l.doany.io](https://l.doany.io)。画像を放り込むとLGTMを敷き詰めたwebpにして、貼り付け用のMarkdownを返す |
-| [**yuzuriha**](https://github.com/danything/yuzuriha) | [y.doany.io](https://y.doany.io)。0円物件を掲載サイトから集めて、衛星写真の地図に載せる |
 | [**koukan**](https://github.com/danything/koukan) | 家のひかり電話のPBX。ホームゲートウェイの内線として登録し、スマホの内線で受けてかける。留守電とFAXは画面（PWA）で見て、届いたら通知する。.NET |
 | [**kamishibai**](https://github.com/danything/kamishibai) | 台本（Markdown）から解説動画の声（VOICEVOX）・字幕・絵を作り、DaVinci ResolveのタイムラインかMP4に書き出す道具。Rust |
 
