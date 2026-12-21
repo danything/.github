@@ -27,8 +27,6 @@
 
 [doany.ioの実績](https://doany.io/#works)に説明を載せているもの: [gitops](https://github.com/danything/gitops)・[denpa](https://github.com/danything/denpa)・[sonae](https://github.com/danything/sonae)・[mado](https://github.com/danything/mado)・[aizuchi](https://github.com/danything/aizuchi)・[yuzuriha](https://github.com/danything/yuzuriha)・[lgtm](https://github.com/danything/lgtm)
 
-そのほかのリポジトリ:
-
 ### インフラ/ホームラボ
 
 | Repository | 概要 |
