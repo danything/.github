@@ -16,9 +16,9 @@
 
 ## About
 
-Doaは個人事業の屋号です。事業内容・自社サービス・実績は[doany.io](https://doany.io)にまとめています。
+事業内容・自社サービス・実績は[doany.io](https://doany.io)にまとめています。
 
-動かしている基盤は[gitops](https://github.com/danything/gitops)（説明は[doany.ioの実績](https://doany.io/#works)）。このorgのリポジトリは次の流れで載ります。
+このorgのリポジトリは、次の流れで[gitops](https://github.com/danything/gitops)の基盤（説明は[doany.ioの実績](https://doany.io/#works)）に載ります。
 
 - 各リポジトリの`deploy/argocd.yaml`をArgo CDのApplicationSetが見つけてデプロイする
 - 公開リポジトリはGitHub ActionsでビルドしてGHCRへ、非公開のもの（[自社サービス](https://doany.io/#services)のトドロク・tama）は自宅の[Forgejo](https://forgejo.org/)のActionsでビルドして同じForgejoのレジストリへ
